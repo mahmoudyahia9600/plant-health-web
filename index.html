@@ -362,7 +362,7 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-badge">🌿 Plant Health Checker</div>
+  <div class="hero-badge">مدعوم بالذكاء الاصطناعي</div>
   <h1>اكتشف أمراض نباتاتك<br>في ثوانٍ</h1>
   <p>صوّر ورقة النبتة وخلّي الـ AI يشخّص لك المرض بدقة عالية</p>
 </div>
@@ -430,44 +430,6 @@
     <div class="top5-title">أعلى 5 احتمالات</div>
     <div id="top5-list"></div>
 
-    <!-- DISEASE INFO -->
-    <div id="disease-info-box" style="display:none; margin-top:20px;">
-      <div style="background:#fff; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.07); overflow:hidden;">
-        <!-- Header -->
-        <div onclick="toggleDiseaseInfo()" style="padding:18px; cursor:pointer; display:flex; align-items:center; gap:12px;">
-          <span id="disease-emoji" style="font-size:24px;"></span>
-          <div style="flex:1;">
-            <div style="font-size:12px; color:#6B7F6E;">معلومات عن المرض</div>
-            <div id="disease-name" style="font-size:15px; font-weight:700; color:#1C2B1E;"></div>
-          </div>
-          <span id="toggle-icon" style="color:#6B7F6E; font-size:20px;">▼</span>
-        </div>
-        <!-- Content -->
-        <div id="disease-content" style="display:none; padding:0 18px 18px;">
-          <hr style="border:none; border-top:1px solid #E8F5EE; margin-bottom:14px;"/>
-          <p id="disease-desc" style="font-size:13px; color:#1C2B1E; line-height:1.7; margin-bottom:16px;"></p>
-
-          <!-- Symptoms -->
-          <div style="background:#FFF3E0; border-radius:14px; padding:14px; margin-bottom:12px;">
-            <div style="font-weight:700; font-size:14px; margin-bottom:10px;">🔍 الأعراض</div>
-            <ul id="symptoms-list" style="list-style:none; padding:0; margin:0;"></ul>
-          </div>
-
-          <!-- Treatments -->
-          <div style="background:#E8F5EE; border-radius:14px; padding:14px; margin-bottom:12px;">
-            <div style="font-weight:700; font-size:14px; margin-bottom:10px;">🧪 طرق العلاج</div>
-            <ul id="treatments-list" style="list-style:none; padding:0; margin:0;"></ul>
-          </div>
-
-          <!-- Warning -->
-          <div style="background:#FFF8E1; border-radius:12px; padding:12px; display:flex; gap:8px; align-items:flex-start;">
-            <span>⚠️</span>
-            <p style="font-size:11px; color:#6B7F6E; line-height:1.5; margin:0;">هذا التشخيص ناتج عن نموذج ذكاء اصطناعي، يُنصح باستشارة مختص زراعي للتأكد.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="meta-row">
       <span>⚡ <span id="result-device"></span></span>
       <span>🤖 ResNet50</span>
@@ -483,6 +445,11 @@
   <h2>كيف يعمل التطبيق؟</h2>
   <div class="steps">
     <div class="step">
+      <div class="step-icon">📸</div>
+      <h3>التقط صورة</h3>
+      <p>صوّر ورقة النبتة بوضوح وإضاءة جيدة</p>
+    </div>
+    <div class="step">
       <div class="step-icon">🧠</div>
       <h3>تحليل بالـ AI</h3>
       <p>ResNet50 يحلل الصورة في ثوانٍ</p>
@@ -491,11 +458,6 @@
       <div class="step-icon">📊</div>
       <h3>اعرف التشخيص</h3>
       <p>نوع المرض ونسبة الثقة والبدائل</p>
-    </div>
-    <div class="step">
-      <div class="step-icon">🧪</div>
-      <h3>طريقة العلاج</h3>
-      <p>خطوات عملية لعلاج المرض وحماية النبتة</p>
     </div>
   </div>
 </div>
@@ -507,46 +469,6 @@
 <script>
   const API = 'https://mohamed-eslam-awaad-plant-health-checker.hf.space';
   let selectedFile = null;
-
-  const DISEASES = {
-    'Pepper__bell___Bacterial_spot': { name:'التبقع البكتيري في الفلفل', emoji:'🫑', desc:'مرض بكتيري يصيب أوراق وثمار الفلفل، يسببه بكتيريا Xanthomonas.', symptoms:['بقع مائية صغيرة على الأوراق تتحول للبني الداكن','حواف البقع صفراء اللون','تساقط الأوراق المصابة','بقع بارزة على الثمار'], treatments:['إزالة الأوراق والثمار المصابة فوراً','تجنب الري بالرش على الأوراق','رش مبيدات نحاسية (كبريتات النحاس)','تحسين التهوية بين النباتات'] },
-    'Pepper__bell___healthy': { name:'فلفل صحي', emoji:'✅', desc:'النبتة في حالة صحية ممتازة.', symptoms:['أوراق خضراء لامعة','نمو طبيعي وصحي'], treatments:['استمر في الري المنتظم','تسميد متوازن كل أسبوعين'] },
-    'Potato___Early_blight': { name:'اللفحة المبكرة في البطاطس', emoji:'🥔', desc:'مرض فطري يسببه Alternaria solani.', symptoms:['بقع بنية دائرية بحلقات متحدة المركز','اصفرار الأوراق حول البقع','تساقط الأوراق القديمة أولاً'], treatments:['رش مبيدات فطرية (مانكوزيب)','إزالة الأوراق المصابة','تجنب الري المفرط','التناوب الزراعي'] },
-    'Potato___Late_blight': { name:'اللفحة المتأخرة في البطاطس', emoji:'🥔', desc:'من أخطر أمراض البطاطس، يسببه Phytophthora infestans.', symptoms:['بقع مائية كبيرة تتحول للبني','نمو أبيض فطري في الجانب السفلي','رائحة كريهة مميزة'], treatments:['رش مبيدات فطرية وقائية','استخدام أصناف مقاومة','حرق النباتات المصابة'] },
-    'Potato___healthy': { name:'بطاطس صحية', emoji:'✅', desc:'النبتة في حالة صحية ممتازة.', symptoms:['أوراق خضراء داكنة','نمو طبيعي'], treatments:['الري المنتظم','تسميد بالبوتاسيوم'] },
-    'Tomato___Bacterial_spot': { name:'التبقع البكتيري في الطماطم', emoji:'🍅', desc:'مرض بكتيري يصيب الأوراق والثمار.', symptoms:['بقع صغيرة مائية تتحول للبني','هالة صفراء حول البقع','تشقق الثمار'], treatments:['رش مركبات النحاس مبكراً','إزالة النباتات الشديدة الإصابة','تحسين التهوية'] },
-    'Tomato___Early_blight': { name:'اللفحة المبكرة في الطماطم', emoji:'🍅', desc:'مرض فطري يسببه Alternaria solani.', symptoms:['بقع بنية بحلقات متحدة المركز','اصفرار الأوراق','يبدأ من الأوراق القديمة'], treatments:['رش مبيدات فطرية','إزالة الأوراق السفلية المصابة','ري من الجذور'] },
-    'Tomato___Late_blight': { name:'اللفحة المتأخرة في الطماطم', emoji:'🍅', desc:'مرض فطري خطير يسببه Phytophthora infestans.', symptoms:['بقع مائية كبيرة تتحول للبني','نمو أبيض فطري','تعفن الثمار بسرعة'], treatments:['رش مبيدات فطرية وقائية','إتلاف النباتات المصابة بالحرق','استخدام أصناف مقاومة'] },
-    'Tomato___Leaf_Mold': { name:'عفن أوراق الطماطم', emoji:'🍅', desc:'مرض فطري يزدهر في الرطوبة العالية.', symptoms:['بقع صفراء على الجانب العلوي','نمو فطري بني-زيتوني في الجانب السفلي'], treatments:['تحسين التهوية','تقليل الرطوبة','رش مبيدات فطرية'] },
-    'Tomato___Septoria_leaf_spot': { name:'تبقع سبتوريا في الطماطم', emoji:'🍅', desc:'مرض فطري يسببه Septoria lycopersici.', symptoms:['بقع صغيرة بمركز أبيض وحافة بنية','نقاط سوداء داخل البقع','تساقط سريع للأوراق'], treatments:['رش مبيدات فطرية','إزالة الأوراق المصابة','التناوب الزراعي'] },
-    'Tomato___Spider_mites Two-spotted_spider_mite': { name:'حلم العنكبوت في الطماطم', emoji:'🍅', desc:'آفة حشرية دقيقة تمتص عصارة الأوراق.', symptoms:['نقاط صفراء على الأوراق','خيوط عنكبوتية دقيقة','اصفرار وجفاف الأوراق'], treatments:['رش مبيدات الأكاروسات','رش الماء بقوة على الأوراق','استخدام مفترسات طبيعية'] },
-    'Tomato___Target_Spot': { name:'التبقع الهدفي في الطماطم', emoji:'🍅', desc:'مرض فطري يصيب الأوراق والثمار.', symptoms:['بقع بنية كبيرة بحلقات كالهدف','اصفرار الأوراق المحيطة'], treatments:['رش مبيدات فطرية','إزالة الأوراق المصابة','تجنب الري المفرط'] },
-    'Tomato___Tomato_Yellow_Leaf_Curl_Virus': { name:'فيروس تجعد وإصفرار أوراق الطماطم', emoji:'🍅', desc:'فيروس ينتقل عن طريق الذبابة البيضاء.', symptoms:['تجعد الأوراق الحديثة','اصفرار حواف الأوراق','تقزم النبات'], treatments:['مكافحة الذبابة البيضاء','استخدام شبك الحماية','اقتلاع النباتات المصابة'] },
-    'Tomato___Tomato_mosaic_virus': { name:'فيروس موزاييك الطماطم', emoji:'🍅', desc:'فيروس ينتقل بالتلامس والأدوات الملوثة.', symptoms:['تلون الأوراق بالتبادل بين الأخضر الفاتح والداكن','تشوه الأوراق','تقزم النبات'], treatments:['اقتلاع النباتات المصابة فوراً','تعقيم الأدوات بالكلور','استخدام بذور معتمدة'] },
-    'Tomato___healthy': { name:'طماطم صحية', emoji:'✅', desc:'النبتة في حالة صحية ممتازة.', symptoms:['أوراق خضراء داكنة لامعة','نمو طبيعي وقوي'], treatments:['الري المنتظم','تسميد متوازن','مراقبة دورية'] },
-  };
-
-  function getDiseaseInfo(className) {
-    if (DISEASES[className]) return DISEASES[className];
-    for (const key of Object.keys(DISEASES)) {
-      if (className.toLowerCase().includes(key.toLowerCase()) || key.toLowerCase().includes(className.toLowerCase())) {
-        return DISEASES[key];
-      }
-    }
-    return null;
-  }
-
-  function toggleDiseaseInfo() {
-    const content = document.getElementById('disease-content');
-    const icon = document.getElementById('toggle-icon');
-    if (content.style.display === 'none') {
-      content.style.display = 'block';
-      icon.textContent = '▲';
-    } else {
-      content.style.display = 'none';
-      icon.textContent = '▼';
-    }
-  }
 
   const dropZone   = document.getElementById('drop-zone');
   const fileInput  = document.getElementById('file-input');
@@ -660,19 +582,6 @@
     });
 
     result.style.display = 'block';
-
-    // Disease info
-    const info = getDiseaseInfo(d.predicted_class);
-    if (info) {
-      document.getElementById('disease-emoji').textContent = info.emoji;
-      document.getElementById('disease-name').textContent = info.name;
-      document.getElementById('disease-desc').textContent = info.desc;
-      document.getElementById('symptoms-list').innerHTML = info.symptoms.map(s => `<li style="padding:3px 0; font-size:13px; line-height:1.6;">• ${s}</li>`).join('');
-      document.getElementById('treatments-list').innerHTML = info.treatments.map(t => `<li style="padding:3px 0; font-size:13px; line-height:1.6;">• ${t}</li>`).join('');
-      document.getElementById('disease-info-box').style.display = 'block';
-      document.getElementById('disease-content').style.display = 'none';
-      document.getElementById('toggle-icon').textContent = '▼';
-    }
   }
 </script>
 </body>
