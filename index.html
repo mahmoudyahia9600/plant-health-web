@@ -863,21 +863,21 @@
     let originalImageUrl = null;
 
     const DISEASES = {
-      'Pepper_bell__Bacterial_spot': {name: 'التبقع البكتيري في الفلفل', emoji: '🫑', desc: 'مرض بكتيري يصيب أوراق وثمار الفلفل، يسببه بكتيريا Xanthomonas.', symptoms: ['بقع مائية صغيرة على الأوراق تتحول للبني الداكن', 'حواف البقع صفراء اللون', 'تساقط الأوراق المصابة', 'بقع بارزة على الثمار'], treatments: ['إزالة الأوراق والثمار المصابة فوراً', 'تجنب الري بالرش على الأوراق', 'رش مبيدات نحاسية (كبريتات النحاس)', 'تحسين التهوية بين النباتات']},
-      'Pepper_bell__healthy': {name: 'فلفل صحي', emoji: '✅', desc: 'النبتة في حالة صحية ممتازة.', symptoms: ['أوراق خضراء لامعة', 'نمو طبيعي وصحي'], treatments: ['استمر في الري المنتظم', 'تسميد متوازن كل أسبوعين']},
-      'Potato___Early_blight': {name: 'اللفحة المبكرة في البطاطس', emoji: '🥔', desc: 'مرض فطري يسببه Alternaria solani.', symptoms: ['بقع بنية دائرية بحلقات متحدة المركز', 'اصفرار الأوراق حول البقع', 'تساقط الأوراق القديمة أولاً'], treatments: ['رش مبيدات فطرية (مانكوزيب)', 'إزالة الأوراق المصابة', 'تجنب الري المفرط', 'التناوب الزراعي']},
-      'Potato___Late_blight': {name: 'اللفحة المتأخرة في البطاطس', emoji: '🥔', desc: 'من أخطر أمراض البطاطس، يسببه Phytophthora infestans.', symptoms: ['بقع مائية كبيرة تتحول للبني', 'نمو أبيض فطري في الجانب السفلي', 'رائحة كريهة مميزة'], treatments: ['رش مبيدات فطرية وقائية', 'استخدام أصناف مقاومة', 'حرق النباتات المصابة']},
-      'Potato___healthy': {name: 'بطاطس صحية', emoji: '✅', desc: 'النبتة في حالة صحية ممتازة.', symptoms: ['أوراق خضراء داكنة', 'نمو طبيعي'], treatments: ['الري المنتظم', 'تسميد بالبوتاسيوم']},
-      'Tomato___Bacterial_spot': {name: 'التبقع البكتيري في الطماطم', emoji: '🍅', desc: 'مرض بكتيري يصيب الأوراق والثمار.', symptoms: ['بقع صغيرة مائية تتحول للبني', 'هالة صفراء حول البقع', 'تشقق الثمار'], treatments: ['رش مركبات النحاس مبكراً', 'إزالة النباتات الشديدة الإصابة', 'تحسين التهوية']},
-      'Tomato___Early_blight': {name: 'اللفحة المبكرة في الطماطم', emoji: '🍅', desc: 'مرض فطري يسببه Alternaria solani.', symptoms: ['بقع بنية بحلقات متحدة المركز', 'اصفرار الأوراق', 'يبدأ من الأوراق القديمة'], treatments: ['رش مبيدات فطرية', 'إزالة الأوراق السفلية المصابة', 'ري من الجذور']},
-      'Tomato___Late_blight': {name: 'اللفحة المتأخرة في الطماطم', emoji: '🍅', desc: 'مرض فطري خطير يسببه Phytophthora infestans.', symptoms: ['بقع مائية كبيرة تتحول للبني', 'نمو أبيض فطري', 'تعفن الثمار بسرعة'], treatments: ['رش مبيدات فطرية وقائية', 'إتلاف النباتات المصابة بالحرق', 'استخدام أصناف مقاومة']},
-      'Tomato___Leaf_Mold': {name: 'عفن أوراق الطماطم', emoji: '🍅', desc: 'مرض فطري يزدهر في الرطوبة العالية.', symptoms: ['بقع صفراء على الجانب العلوي', 'نمو فطري بني-زيتوني في الجانب السفلي'], treatments: ['تحسين التهوية', 'تقليل الرطوبة', 'رش مبيدات فطرية']},
-      'Tomato___Septoria_leaf_spot': {name: 'تبقع سبتوريا في الطماطم', emoji: '🍅', desc: 'مرض فطري يسببه Septoria lycopersici.', symptoms: ['بقع صغيرة بمركز أبيض وحافة بنية', 'نقاط سوداء داخل البقع', 'تساقط سريع للأوراق'], treatments: ['رش مبيدات فطرية', 'إزالة الأوراق المصابة', 'التناوب الزراعي']},
-      'Tomato___Spider_mites Two-spotted_spider_mite': {name: 'حلم العنكبوت في الطماطم', emoji: '🍅', desc: 'آفة حشرية دقيقة تمتص عصارة الأوراق.', symptoms: ['نقاط صفراء على الأوراق', 'خيوط عنكبوتية دقيقة', 'اصفرار وجفاف الأوراق'], treatments: ['رش مبيدات الأكاروسات', 'رش الماء بقوة على الأوراق', 'استخدام مفترسات طبيعية']},
-      'Tomato___Target_Spot': {name: 'التبقع الهدفي في الطماطم', emoji: '🍅', desc: 'مرض فطري يصيب الأوراق والثمار.', symptoms: ['بقع بنية كبيرة بحلقات كالهدف', 'اصفرار الأوراق المحيطة'], treatments: ['رش مبيدات فطرية', 'إزالة الأوراق المصابة', 'تجنب الري المفرط']},
-      'Tomato___Tomato_Yellow_Leaf_Curl_Virus': {name: 'فيروس تجعد وإصفرار أوراق الطماطم', emoji: '🍅', desc: 'فيروس ينتقل عن طريق الذبابة البيضاء.', symptoms: ['تجعد الأوراق الحديثة', 'اصفرار حواف الأوراق', 'تقزم النبات'], treatments: ['مكافحة الذبابة البيضاء', 'استخدام شبك الحماية', 'اقتلاع النباتات المصابة']},
-      'Tomato___Tomato_mosaic_virus': {name: 'فيروس موزاييك الطماطم', emoji: '🍅', desc: 'فيروس ينتقل بالتلامس والأدوات الملوثة.', symptoms: ['تلون الأوراق بالتبادل بين الأخضر الفاتح والداكن', 'تشوه الأوراق', 'تقزم النبات'], treatments: ['اقتلاع النباتات المصابة فوراً', 'تعقيم الأدوات بالكلور', 'استخدام بذور معتمدة']},
-      'Tomato___healthy': {name: 'طماطم صحية', emoji: '✅', desc: 'النبتة في حالة صحية ممتازة.', symptoms: ['أوراق خضراء داكنة لامعة', 'نمو طبيعي وقوي'], treatments: ['الري المنتظم', 'تسميد متوازن', 'مراقبة دورية']},
+      'Pepper_bell__Bacterial_spot': { name: 'التبقع البكتيري في الفلفل', emoji: '🫑', desc: 'مرض بكتيري يصيب أوراق وثمار الفلفل، يسببه بكتيريا Xanthomonas.', symptoms: ['بقع مائية صغيرة على الأوراق تتحول للبني الداكن', 'حواف البقع صفراء اللون', 'تساقط الأوراق المصابة', 'بقع بارزة على الثمار'], treatments: ['إزالة الأوراق والثمار المصابة فوراً', 'تجنب الري بالرش على الأوراق', 'رش مبيدات نحاسية (كبريتات النحاس)', 'تحسين التهوية بين النباتات'] },
+      'Pepper_bell__healthy': { name: 'فلفل صحي', emoji: '✅', desc: 'النبتة في حالة صحية ممتازة.', symptoms: ['أوراق خضراء لامعة', 'نمو طبيعي وصحي'], treatments: ['استمر في الري المنتظم', 'تسميد متوازن كل أسبوعين'] },
+      'Potato___Early_blight': { name: 'اللفحة المبكرة في البطاطس', emoji: '🥔', desc: 'مرض فطري يسببه Alternaria solani.', symptoms: ['بقع بنية دائرية بحلقات متحدة المركز', 'اصفرار الأوراق حول البقع', 'تساقط الأوراق القديمة أولاً'], treatments: ['رش مبيدات فطرية (مانكوزيب)', 'إزالة الأوراق المصابة', 'تجنب الري المفرط', 'التناوب الزراعي'] },
+      'Potato___Late_blight': { name: 'اللفحة المتأخرة في البطاطس', emoji: '🥔', desc: 'من أخطر أمراض البطاطس، يسببه Phytophthora infestans.', symptoms: ['بقع مائية كبيرة تتحول للبني', 'نمو أبيض فطري في الجانب السفلي', 'رائحة كريهة مميزة'], treatments: ['رش مبيدات فطرية وقائية', 'استخدام أصناف مقاومة', 'حرق النباتات المصابة'] },
+      'Potato___healthy': { name: 'بطاطس صحية', emoji: '✅', desc: 'النبتة في حالة صحية ممتازة.', symptoms: ['أوراق خضراء داكنة', 'نمو طبيعي'], treatments: ['الري المنتظم', 'تسميد بالبوتاسيوم'] },
+      'Tomato___Bacterial_spot': { name: 'التبقع البكتيري في الطماطم', emoji: '🍅', desc: 'مرض بكتيري يصيب الأوراق والثمار.', symptoms: ['بقع صغيرة مائية تتحول للبني', 'هالة صفراء حول البقع', 'تشقق الثمار'], treatments: ['رش مركبات النحاس مبكراً', 'إزالة النباتات الشديدة الإصابة', 'تحسين التهوية'] },
+      'Tomato___Early_blight': { name: 'اللفحة المبكرة في الطماطم', emoji: '🍅', desc: 'مرض فطري يسببه Alternaria solani.', symptoms: ['بقع بنية بحلقات متحدة المركز', 'اصفرار الأوراق', 'يبدأ من الأوراق القديمة'], treatments: ['رش مبيدات فطرية', 'إزالة الأوراق السفلية المصابة', 'ري من الجذور'] },
+      'Tomato___Late_blight': { name: 'اللفحة المتأخرة في الطماطم', emoji: '🍅', desc: 'مرض فطري خطير يسببه Phytophthora infestans.', symptoms: ['بقع مائية كبيرة تتحول للبني', 'نمو أبيض فطري', 'تعفن الثمار بسرعة'], treatments: ['رش مبيدات فطرية وقائية', 'إتلاف النباتات المصابة بالحرق', 'استخدام أصناف مقاومة'] },
+      'Tomato___Leaf_Mold': { name: 'عفن أوراق الطماطم', emoji: '🍅', desc: 'مرض فطري يزدهر في الرطوبة العالية.', symptoms: ['بقع صفراء على الجانب العلوي', 'نمو فطري بني-زيتوني في الجانب السفلي'], treatments: ['تحسين التهوية', 'تقليل الرطوبة', 'رش مبيدات فطرية'] },
+      'Tomato___Septoria_leaf_spot': { name: 'تبقع سبتوريا في الطماطم', emoji: '🍅', desc: 'مرض فطري يسببه Septoria lycopersici.', symptoms: ['بقع صغيرة بمركز أبيض وحافة بنية', 'نقاط سوداء داخل البقع', 'تساقط سريع للأوراق'], treatments: ['رش مبيدات فطرية', 'إزالة الأوراق المصابة', 'التناوب الزراعي'] },
+      'Tomato___Spider_mites Two-spotted_spider_mite': { name: 'حلم العنكبوت في الطماطم', emoji: '🍅', desc: 'آفة حشرية دقيقة تمتص عصارة الأوراق.', symptoms: ['نقاط صفراء على الأوراق', 'خيوط عنكبوتية دقيقة', 'اصفرار وجفاف الأوراق'], treatments: ['رش مبيدات الأكاروسات', 'رش الماء بقوة على الأوراق', 'استخدام مفترسات طبيعية'] },
+      'Tomato___Target_Spot': { name: 'التبقع الهدفي في الطماطم', emoji: '🍅', desc: 'مرض فطري يصيب الأوراق والثمار.', symptoms: ['بقع بنية كبيرة بحلقات كالهدف', 'اصفرار الأوراق المحيطة'], treatments: ['رش مبيدات فطرية', 'إزالة الأوراق المصابة', 'تجنب الري المفرط'] },
+      'Tomato___Tomato_Yellow_Leaf_Curl_Virus': { name: 'فيروس تجعد وإصفرار أوراق الطماطم', emoji: '🍅', desc: 'فيروس ينتقل عن طريق الذبابة البيضاء.', symptoms: ['تجعد الأوراق الحديثة', 'اصفرار حواف الأوراق', 'تقزم النبات'], treatments: ['مكافحة الذبابة البيضاء', 'استخدام شبك الحماية', 'اقتلاع النباتات المصابة'] },
+      'Tomato___Tomato_mosaic_virus': { name: 'فيروس موزاييك الطماطم', emoji: '🍅', desc: 'فيروس ينتقل بالتلامس والأدوات الملوثة.', symptoms: ['تلون الأوراق بالتبادل بين الأخضر الفاتح والداكن', 'تشوه الأوراق', 'تقزم النبات'], treatments: ['اقتلاع النباتات المصابة فوراً', 'تعقيم الأدوات بالكلور', 'استخدام بذور معتمدة'] },
+      'Tomato___healthy': { name: 'طماطم صحية', emoji: '✅', desc: 'النبتة في حالة صحية ممتازة.', symptoms: ['أوراق خضراء داكنة لامعة', 'نمو طبيعي وقوي'], treatments: ['الري المنتظم', 'تسميد متوازن', 'مراقبة دورية'] },
     };
 
     function normalizeClassName(s) {
@@ -913,7 +913,7 @@
     const errorBox = document.getElementById('error-box');
     const errorMsg = document.getElementById('error-msg');
 
-    dropZone.addEventListener('dragover', e => {e.preventDefault(); dropZone.classList.add('drag-over');});
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
     dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
     dropZone.addEventListener('drop', e => {
       e.preventDefault();
@@ -960,15 +960,15 @@
       errorBox.style.display = 'none';
 
       loadingMsg.textContent = 'جاري رفع الصورة...';
-      setTimeout(() => {loadingMsg.textContent = '4 موديلات بتحلل الصورة...';}, 800);
-      setTimeout(() => {loadingMsg.textContent = 'جاري توليد خريطة الحرارة...';}, 4000);
+      setTimeout(() => { loadingMsg.textContent = '4 موديلات بتحلل الصورة...'; }, 800);
+      setTimeout(() => { loadingMsg.textContent = 'جاري توليد خريطة الحرارة...'; }, 4000);
 
       try {
         const fd = new FormData();
         fd.append('file', selectedFile);
 
-        const res = await fetch(${API} / predict, {method: 'POST', body: fd});
-        if (!res.ok) throw new Error(Server error ${res.status});
+        const res = await fetch(${ API } / predict, { method: 'POST', body: fd });
+        if (!res.ok) throw new Error(Server error ${ res.status });
         const data = await res.json();
 
         showResult(data);
@@ -1000,13 +1000,13 @@
       const pct = (d.confidence * 100).toFixed(1);
       const bar = document.getElementById('conf-bar');
       bar.style.background = d.confidence > 0.85 ? 'var(--green-dark)' : d.confidence > 0.6 ? 'var(--yellow)' : 'var(--red)';
-      setTimeout(() => {bar.style.width = pct + '%';}, 50);
+      setTimeout(() => { bar.style.width = pct + '%'; }, 50);
 
       // Ensemble comparison
       const ensembleBox = document.getElementById('ensemble-box');
       const ensembleList = document.getElementById('ensemble-list');
       if (d.individual_predictions && d.individual_predictions.length > 0) {
-        document.getElementById('ensemble-count').textContent = ${d.individual_predictions.length} موديلات;
+        document.getElementById('ensemble-count').textContent = ${ d.individual_predictions.length } موديلات;
         ensembleList.innerHTML = '';
         d.individual_predictions.forEach(p => {
           const agree = p.predicted_class === d.predicted_class;
