@@ -1,37 +1,29 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plant Health Checker</title>
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Plant Health">
   <meta name="theme-color" content="#1A6B3C">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <style>
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --green-dark: #1A6B3C;
-      --green-mid: #2D9B5A;
-      --green-light: #E8F5EE;
-      --cream: #F7F9F5;
-      --yellow: #F5C842;
-      --red: #D94F3D;
-      --text-dark: #1C2B1E;
-      --text-muted: #6B7F6E;
-      --white: #FFFFFF;
-      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
-      --radius: 20px;
+      --green-dark:   #1A6B3C;
+      --green-mid:    #2D9B5A;
+      --green-light:  #E8F5EE;
+      --cream:        #F7F9F5;
+      --yellow:       #F5C842;
+      --red:          #D94F3D;
+      --text-dark:    #1C2B1E;
+      --text-muted:   #6B7F6E;
+      --white:        #FFFFFF;
+      --card-shadow:  0 4px 20px rgba(0,0,0,0.07);
+      --radius:       20px;
     }
 
     body {
@@ -47,33 +39,20 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
       position: sticky;
       top: 0;
       z-index: 100;
     }
-
     .nav-icon {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       background: var(--green-dark);
       border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 20px;
     }
-
-    .nav-title {
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--text-dark);
-    }
-
-    .nav-title span {
-      color: var(--green-mid);
-    }
-
+    .nav-title { font-size: 18px; font-weight: 900; color: var(--text-dark); }
+    .nav-title span { color: var(--green-mid); }
     .nav-badge {
       margin-right: auto;
       background: var(--green-light);
@@ -91,30 +70,25 @@
       position: relative;
       overflow: hidden;
     }
-
     .hero::before {
       content: '🌿';
       position: absolute;
       font-size: 200px;
       opacity: 0.06;
-      top: -20px;
-      left: -20px;
+      top: -20px; left: -20px;
       transform: rotate(-20deg);
     }
-
     .hero::after {
       content: '🍃';
       position: absolute;
       font-size: 160px;
       opacity: 0.06;
-      bottom: -20px;
-      right: -20px;
+      bottom: -20px; right: -20px;
       transform: rotate(20deg);
     }
-
     .hero-badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255,255,255,0.15);
       color: #fff;
       font-size: 13px;
       font-weight: 700;
@@ -122,7 +96,6 @@
       border-radius: 20px;
       margin-bottom: 20px;
     }
-
     .hero h1 {
       font-size: clamp(32px, 5vw, 52px);
       font-weight: 900;
@@ -130,9 +103,8 @@
       line-height: 1.2;
       margin-bottom: 12px;
     }
-
     .hero p {
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255,255,255,0.85);
       font-size: 16px;
       max-width: 480px;
       margin: 0 auto;
@@ -159,50 +131,26 @@
       background: var(--cream);
       position: relative;
     }
-
-    .drop-zone:hover,
-    .drop-zone.drag-over {
+    .drop-zone:hover, .drop-zone.drag-over {
       border-color: var(--green-mid);
       background: var(--green-light);
     }
-
     .drop-zone input[type=file] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-      width: 100%;
-      height: 100%;
+      position: absolute; inset: 0;
+      opacity: 0; cursor: pointer; width: 100%; height: 100%;
     }
-
     .drop-icon {
-      width: 64px;
-      height: 64px;
+      width: 64px; height: 64px;
       background: var(--green-light);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 28px;
       margin: 0 auto 16px;
     }
+    .drop-zone h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .drop-zone p  { font-size: 13px; color: var(--text-muted); }
 
-    .drop-zone h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .drop-zone p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    #preview-wrap {
-      display: none;
-      margin-bottom: 20px;
-    }
-
+    #preview-wrap { display: none; margin-bottom: 20px; }
     #preview-wrap img {
       width: 100%;
       max-height: 320px;
@@ -210,7 +158,6 @@
       border-radius: 16px;
       border: 2.5px solid var(--green-mid);
     }
-
     .change-btn {
       display: block;
       text-align: center;
@@ -235,103 +182,49 @@
       cursor: pointer;
       margin-top: 20px;
       transition: background 0.2s, opacity 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
     }
+    #analyze-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    #analyze-btn:not(:disabled):hover { background: #155c32; }
 
-    #analyze-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    #analyze-btn:not(:disabled):hover {
-      background: #155c32;
-    }
-
-    #loading {
-      display: none;
-      text-align: center;
-      padding: 32px 0;
-    }
-
+    #loading { display: none; text-align: center; padding: 32px 0; }
     .spinner {
-      width: 48px;
-      height: 48px;
+      width: 48px; height: 48px;
       border: 3px solid var(--green-light);
       border-top-color: var(--green-dark);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       margin: 0 auto 16px;
     }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #loading p { font-weight: 600; color: var(--text-muted); }
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    #loading p {
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    #result {
-      display: none;
-    }
+    #result { display: none; }
 
     .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-flex; align-items: center; gap: 8px;
       padding: 8px 16px;
       border-radius: 20px;
       font-size: 14px;
       font-weight: 700;
       margin-bottom: 16px;
     }
+    .status-healthy   { background: #E8F5EE; color: var(--green-dark); }
+    .status-diseased  { background: #FFEEEC; color: var(--red); }
 
-    .status-healthy {
-      background: #E8F5EE;
-      color: var(--green-dark);
-    }
-
-    .status-diseased {
-      background: #FFEEEC;
-      color: var(--red);
-    }
-
-    .result-title {
-      font-size: 28px;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .result-disease {
-      font-size: 17px;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
+    .result-title { font-size: 28px; font-weight: 900; margin-bottom: 4px; }
+    .result-disease { font-size: 17px; color: var(--text-muted); margin-bottom: 24px; }
 
     /* ── Heatmap section ── */
     .heatmap-section {
       display: none;
       margin-bottom: 20px;
     }
-
     .heatmap-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: flex; align-items: center; gap: 8px;
       margin-bottom: 10px;
     }
-
-    .heatmap-header span {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
+    .heatmap-header span { font-size: 15px; font-weight: 700; }
     .heatmap-badge {
       background: #FFF3E0;
       color: #E65100;
@@ -340,26 +233,18 @@
       padding: 3px 10px;
       border-radius: 20px;
     }
-
-    .heatmap-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
+    .heatmap-sub { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
     .heatmap-imgs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-
     .heatmap-imgs img {
       width: 100%;
       border-radius: 12px;
       object-fit: cover;
       max-height: 200px;
     }
-
     .heatmap-label {
       text-align: center;
       font-size: 11px;
@@ -374,44 +259,25 @@
       gap: 12px;
       margin-bottom: 20px;
     }
-
     .info-box {
       background: var(--cream);
       border-radius: 14px;
       padding: 16px;
     }
+    .info-box .label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .info-box .value { font-size: 20px; font-weight: 900; color: var(--green-dark); }
 
-    .info-box .label {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .info-box .value {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--green-dark);
-    }
-
-    .confidence-bar-wrap {
-      margin-bottom: 20px;
-    }
-
+    .confidence-bar-wrap { margin-bottom: 20px; }
     .confidence-bar-wrap .label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
+      display: flex; justify-content: space-between;
+      font-size: 13px; font-weight: 600; margin-bottom: 6px;
     }
-
     .bar-bg {
       background: var(--green-light);
       border-radius: 8px;
       height: 10px;
       overflow: hidden;
     }
-
     .bar-fill {
       height: 100%;
       border-radius: 8px;
@@ -427,84 +293,36 @@
       margin-bottom: 16px;
     }
 
-    .top5-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
+    .top5-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
     .top5-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      display: flex; align-items: center; gap: 10px;
       margin-bottom: 10px;
     }
-
     .rank {
-      width: 26px;
-      height: 26px;
+      width: 26px; height: 26px;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
       flex-shrink: 0;
     }
-
-    .rank-1 {
-      background: var(--green-dark);
-      color: #fff;
-    }
-
-    .rank-n {
-      background: var(--green-light);
-      color: var(--text-muted);
-    }
-
-    .top5-info {
-      flex: 1;
-    }
-
-    .top5-name {
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
+    .rank-1 { background: var(--green-dark); color: #fff; }
+    .rank-n  { background: var(--green-light); color: var(--text-muted); }
+    .top5-info { flex: 1; }
+    .top5-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
     .top5-bar-bg {
       background: var(--green-light);
       border-radius: 4px;
       height: 5px;
       overflow: hidden;
     }
-
-    .top5-bar-fill {
-      height: 100%;
-      background: var(--green-mid);
-      border-radius: 4px;
-    }
-
-    .top5-pct {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--green-dark);
-      min-width: 52px;
-      text-align: left;
-    }
+    .top5-bar-fill { height: 100%; background: var(--green-mid); border-radius: 4px; }
+    .top5-pct { font-size: 13px; font-weight: 700; color: var(--green-dark); min-width: 52px; text-align: left; }
 
     .ensemble-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: flex; align-items: center; gap: 8px;
       margin-bottom: 4px;
     }
-
-    .ensemble-title {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
+    .ensemble-title { font-size: 15px; font-weight: 700; }
     .ensemble-badge {
       margin-right: auto;
       background: var(--green-light);
@@ -514,73 +332,36 @@
       padding: 4px 10px;
       border-radius: 20px;
     }
-
     .ensemble-sub {
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 11px; color: var(--text-muted);
       margin-bottom: 14px;
     }
-
     .model-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      display: flex; align-items: center; gap: 10px;
       padding: 12px;
       border-radius: 12px;
       margin-bottom: 10px;
       background: var(--cream);
       border: 1px solid var(--green-light);
     }
-
     .model-row.agree {
       background: var(--green-light);
       border-color: var(--green-mid);
     }
-
-    .model-icon {
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    .model-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .model-name {
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .model-disease {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .model-pct {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .model-row.agree .model-pct {
-      color: var(--green-dark);
-    }
+    .model-icon { font-size: 18px; flex-shrink: 0; }
+    .model-info { flex: 1; min-width: 0; }
+    .model-name { font-size: 12.5px; font-weight: 700; }
+    .model-disease { font-size: 11px; color: var(--text-muted); }
+    .model-pct { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+    .model-row.agree .model-pct { color: var(--green-dark); }
 
     .meta-row {
-      display: flex;
-      gap: 16px;
-      font-size: 12px;
-      color: var(--text-muted);
+      display: flex; gap: 16px;
+      font-size: 12px; color: var(--text-muted);
       margin-top: 16px;
       flex-wrap: wrap;
     }
-
-    .meta-row span {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .meta-row span { display: flex; align-items: center; gap: 4px; }
 
     .scan-again {
       width: 100%;
@@ -596,10 +377,7 @@
       margin-top: 24px;
       transition: background 0.2s;
     }
-
-    .scan-again:hover {
-      background: #d0eadb;
-    }
+    .scan-again:hover { background: #d0eadb; }
 
     #error-box {
       display: none;
@@ -609,30 +387,15 @@
       margin-top: 20px;
       text-align: center;
     }
-
-    #error-box p {
-      font-weight: 600;
-      color: var(--red);
-    }
+    #error-box p { font-weight: 600; color: var(--red); }
 
     .how-section {
       max-width: 680px;
       margin: 0 auto 64px;
       padding: 0 16px;
     }
-
-    .how-section h2 {
-      font-size: 22px;
-      font-weight: 900;
-      margin-bottom: 20px;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
+    .how-section h2 { font-size: 22px; font-weight: 900; margin-bottom: 20px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .step {
       background: var(--white);
       border-radius: 16px;
@@ -640,22 +403,9 @@
       box-shadow: var(--card-shadow);
       text-align: center;
     }
-
-    .step-icon {
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
-
-    .step h3 {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .step p {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .step-icon { font-size: 32px; margin-bottom: 10px; }
+    .step h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .step p  { font-size: 12px; color: var(--text-muted); }
 
     footer {
       text-align: center;
@@ -666,351 +416,333 @@
     }
 
     @media (max-width: 600px) {
-      .main-card {
-        margin: -32px 16px 32px;
-        padding: 24px;
-      }
-
-      .steps {
-        grid-template-columns: 1fr;
-      }
-
-      .info-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .hero {
-        padding: 48px 20px;
-      }
-
-      .heatmap-imgs {
-        grid-template-columns: 1fr;
-      }
+      .main-card { margin: -32px 16px 32px; padding: 24px; }
+      .steps { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+      .hero { padding: 48px 20px; }
+      .heatmap-imgs { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-
 <body>
 
-  <nav>
-    <div class="nav-icon">🌿</div>
-    <div class="nav-title">Plant Health <span>Checker</span></div>
-    <div class="nav-badge">🔬 4 AI Models Ensemble</div>
-  </nav>
+<nav>
+  <div class="nav-icon">🌿</div>
+  <div class="nav-title">Plant Health <span>Checker</span></div>
+  <div class="nav-badge">🔬 4 AI Models Ensemble</div>
+</nav>
 
-  <div class="hero">
-    <div class="hero-badge">🌿 Plant Health Checker</div>
-    <h1>اكتشف أمراض نباتاتك<br>في ثوانٍ</h1>
-    <p>صوّر ورقة النبتة وخلّي 4 موديلات AI تشخّص لك المرض بدقة عالية</p>
+<div class="hero">
+  <div class="hero-badge">🌿 Plant Health Checker</div>
+  <h1>اكتشف أمراض نباتاتك<br>في ثوانٍ</h1>
+  <p>صوّر ورقة النبتة وخلّي 4 موديلات AI تشخّص لك المرض بدقة عالية</p>
+</div>
+
+<div class="main-card">
+
+  <div class="drop-zone" id="drop-zone">
+    <input type="file" id="file-input" accept="image/*" />
+    <div class="drop-icon">📷</div>
+    <h3>اسحب صورة هنا أو اضغط لاختيارها</h3>
+    <p>JPEG أو PNG — الصورة بتفضل على جهازك</p>
   </div>
 
-  <div class="main-card">
-
-    <div class="drop-zone" id="drop-zone">
-      <input type="file" id="file-input" accept="image/*" />
-      <div class="drop-icon">📷</div>
-      <h3>اسحب صورة هنا أو اضغط لاختيارها</h3>
-      <p>JPEG أو PNG — الصورة بتفضل على جهازك</p>
-    </div>
-
-    <div id="preview-wrap">
-      <img id="preview-img" src="" alt="preview" />
-      <span class="change-btn" onclick="resetAll()">تغيير الصورة</span>
-    </div>
-
-    <button id="analyze-btn" disabled onclick="analyze()">
-      🔍 حلّل الصورة
-    </button>
-
-    <div id="loading">
-      <div class="spinner"></div>
-      <p id="loading-msg">جاري رفع الصورة...</p>
-    </div>
-
-    <div id="error-box">
-      <p id="error-msg">حدث خطأ، حاول مرة أخرى</p>
-    </div>
-
-    <div id="result">
-      <div id="status-badge" class="status-badge"></div>
-      <div class="result-title" id="result-species"></div>
-      <div class="result-disease" id="result-disease"></div>
-
-      <div class="info-grid">
-        <div class="info-box">
-          <div class="label">نسبة الثقة (Ensemble)</div>
-          <div class="value" id="result-confidence"></div>
-        </div>
-        <div class="info-box">
-          <div class="label">وقت التحليل</div>
-          <div class="value" id="result-time"></div>
-        </div>
-      </div>
-
-      <div class="confidence-bar-wrap">
-        <div class="label">
-          <span>مستوى الثقة</span>
-          <span id="bar-label"></span>
-        </div>
-        <div class="bar-bg">
-          <div class="bar-fill" id="conf-bar" style="width:0%"></div>
-        </div>
-      </div>
-
-      <!-- ── Ensemble Comparison ── -->
-      <div id="ensemble-box" class="section-card" style="display:none;">
-        <div class="ensemble-title-row">
-          <span class="ensemble-title">مقارنة الموديلات الأربعة</span>
-          <span class="ensemble-badge" id="ensemble-count"></span>
-        </div>
-        <div class="ensemble-sub">النتيجة النهائية محسوبة بـ Soft Voting بين كل الموديلات</div>
-        <div id="ensemble-list"></div>
-      </div>
-
-      <!-- ── GradCAM Heatmap ── -->
-      <div id="heatmap-section" class="section-card heatmap-section">
-        <div class="heatmap-header">
-          <span>🔥 خريطة الحرارة</span>
-          <span class="heatmap-badge">GradCAM</span>
-        </div>
-        <div class="heatmap-sub">المناطق الحمراء هي الأجزاء اللي الموديل ركّز عليها في التشخيص</div>
-        <div class="heatmap-imgs">
-          <div>
-            <img id="original-img-result" src="" alt="الصورة الأصلية" />
-            <div class="heatmap-label">الصورة الأصلية</div>
-          </div>
-          <div>
-            <img id="heatmap-img" src="" alt="خريطة الحرارة" />
-            <div class="heatmap-label">GradCAM Overlay</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── Top 5 ── -->
-      <div class="section-card">
-        <div class="top5-title">أعلى 5 احتمالات</div>
-        <div id="top5-list"></div>
-      </div>
-
-      <!-- ── Disease Info ── -->
-      <div id="disease-info-box" style="display:none;" class="section-card">
-        <div onclick="toggleDiseaseInfo()" style="cursor:pointer; display:flex; align-items:center; gap:12px;">
-          <span id="disease-emoji" style="font-size:24px;"></span>
-          <div style="flex:1;">
-            <div style="font-size:12px; color:#6B7F6E;">معلومات عن المرض</div>
-            <div id="disease-name" style="font-size:15px; font-weight:700; color:#1C2B1E;"></div>
-          </div>
-          <span id="toggle-icon" style="color:#6B7F6E; font-size:20px;">▼</span>
-        </div>
-        <div id="disease-content" style="display:none; margin-top:14px;">
-          <hr style="border:none; border-top:1px solid #E8F5EE; margin-bottom:14px;" />
-          <p id="disease-desc" style="font-size:13px; color:#1C2B1E; line-height:1.7; margin-bottom:16px;"></p>
-          <div style="background:#FFF3E0; border-radius:14px; padding:14px; margin-bottom:12px;">
-            <div style="font-weight:700; font-size:14px; margin-bottom:10px;">🔍 الأعراض</div>
-            <ul id="symptoms-list" style="list-style:none; padding:0; margin:0;"></ul>
-          </div>
-          <div style="background:#E8F5EE; border-radius:14px; padding:14px; margin-bottom:12px;">
-            <div style="font-weight:700; font-size:14px; margin-bottom:10px;">🧪 طرق العلاج</div>
-            <ul id="treatments-list" style="list-style:none; padding:0; margin:0;"></ul>
-          </div>
-          <div
-            style="background:#FFF8E1; border-radius:12px; padding:12px; display:flex; gap:8px; align-items:flex-start;">
-            <span>⚠️</span>
-            <p style="font-size:11px; color:#6B7F6E; line-height:1.5; margin:0;">هذا التشخيص ناتج عن نموذج ذكاء اصطناعي،
-              يُنصح باستشارة مختص زراعي للتأكد.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="meta-row">
-        <span>⚡ <span id="result-device"></span></span>
-        <span>🤖 <span id="result-ensemble-size"></span> موديلات</span>
-      </div>
-
-      <button class="scan-again" onclick="resetAll()">🔄 فحص صورة أخرى</button>
-    </div>
-
+  <div id="preview-wrap">
+    <img id="preview-img" src="" alt="preview" />
+    <span class="change-btn" onclick="resetAll()">تغيير الصورة</span>
   </div>
 
-  <div class="how-section">
-    <h2>كيف يعمل التطبيق؟</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-icon">🧠</div>
-        <h3>تحليل بـ 4 موديلات AI</h3>
-        <p>كل موديل يحلل الصورة في ثوانٍ</p>
-      </div>
-      <div class="step">
-        <div class="step-icon">📊</div>
-        <h3>اعرف التشخيص</h3>
-        <p>نوع المرض ونسبة الثقة والبدائل</p>
-      </div>
-      <div class="step">
-        <div class="step-icon">🧪</div>
-        <h3>طريقة العلاج</h3>
-        <p>خطوات عملية لعلاج المرض وحماية النبتة</p>
-      </div>
-    </div>
+  <button id="analyze-btn" disabled onclick="analyze()">
+    🔍 حلّل الصورة
+  </button>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <p id="loading-msg">جاري رفع الصورة...</p>
   </div>
 
-  <footer>
-    Plant Health Checker — مشروع تخرج | مدعوم بـ 4 موديلات AI + FastAPI
-  </footer>
+  <div id="error-box">
+    <p id="error-msg">حدث خطأ، حاول مرة أخرى</p>
+  </div>
 
-  <script>
-    const API = 'https://mohamed-eslam-awaad-plant-health-checker.hf.space';
-    let selectedFile = null;
-    let originalImageUrl = null;
+  <div id="result">
+    <div id="status-badge" class="status-badge"></div>
+    <div class="result-title" id="result-species"></div>
+    <div class="result-disease" id="result-disease"></div>
 
-    const DISEASES = {
-      'Pepper_bell__Bacterial_spot': {name: 'التبقع البكتيري في الفلفل', emoji: '🫑', desc: 'مرض بكتيري يصيب أوراق وثمار الفلفل، يسببه بكتيريا Xanthomonas.', symptoms: ['بقع مائية صغيرة على الأوراق تتحول للبني الداكن', 'حواف البقع صفراء اللون', 'تساقط الأوراق المصابة', 'بقع بارزة على الثمار'], treatments: ['إزالة الأوراق والثمار المصابة فوراً', 'تجنب الري بالرش على الأوراق', 'رش مبيدات نحاسية (كبريتات النحاس)', 'تحسين التهوية بين النباتات']},
-      'Pepper_bell__healthy': {name: 'فلفل صحي', emoji: '✅', desc: 'النبتة في حالة صحية ممتازة.', symptoms: ['أوراق خضراء لامعة', 'نمو طبيعي وصحي'], treatments: ['استمر في الري المنتظم', 'تسميد متوازن كل أسبوعين']},
-      'Potato___Early_blight': {name: 'اللفحة المبكرة في البطاطس', emoji: '🥔', desc: 'مرض فطري يسببه Alternaria solani.', symptoms: ['بقع بنية دائرية بحلقات متحدة المركز', 'اصفرار الأوراق حول البقع', 'تساقط الأوراق القديمة أولاً'], treatments: ['رش مبيدات فطرية (مانكوزيب)', 'إزالة الأوراق المصابة', 'تجنب الري المفرط', 'التناوب الزراعي']},
-      'Potato___Late_blight': {name: 'اللفحة المتأخرة في البطاطس', emoji: '🥔', desc: 'من أخطر أمراض البطاطس، يسببه Phytophthora infestans.', symptoms: ['بقع مائية كبيرة تتحول للبني', 'نمو أبيض فطري في الجانب السفلي', 'رائحة كريهة مميزة'], treatments: ['رش مبيدات فطرية وقائية', 'استخدام أصناف مقاومة', 'حرق النباتات المصابة']},
-      'Potato___healthy': {name: 'بطاطس صحية', emoji: '✅', desc: 'النبتة في حالة صحية ممتازة.', symptoms: ['أوراق خضراء داكنة', 'نمو طبيعي'], treatments: ['الري المنتظم', 'تسميد بالبوتاسيوم']},
-      'Tomato___Bacterial_spot': {name: 'التبقع البكتيري في الطماطم', emoji: '🍅', desc: 'مرض بكتيري يصيب الأوراق والثمار.', symptoms: ['بقع صغيرة مائية تتحول للبني', 'هالة صفراء حول البقع', 'تشقق الثمار'], treatments: ['رش مركبات النحاس مبكراً', 'إزالة النباتات الشديدة الإصابة', 'تحسين التهوية']},
-      'Tomato___Early_blight': {name: 'اللفحة المبكرة في الطماطم', emoji: '🍅', desc: 'مرض فطري يسببه Alternaria solani.', symptoms: ['بقع بنية بحلقات متحدة المركز', 'اصفرار الأوراق', 'يبدأ من الأوراق القديمة'], treatments: ['رش مبيدات فطرية', 'إزالة الأوراق السفلية المصابة', 'ري من الجذور']},
-      'Tomato___Late_blight': {name: 'اللفحة المتأخرة في الطماطم', emoji: '🍅', desc: 'مرض فطري خطير يسببه Phytophthora infestans.', symptoms: ['بقع مائية كبيرة تتحول للبني', 'نمو أبيض فطري', 'تعفن الثمار بسرعة'], treatments: ['رش مبيدات فطرية وقائية', 'إتلاف النباتات المصابة بالحرق', 'استخدام أصناف مقاومة']},
-      'Tomato___Leaf_Mold': {name: 'عفن أوراق الطماطم', emoji: '🍅', desc: 'مرض فطري يزدهر في الرطوبة العالية.', symptoms: ['بقع صفراء على الجانب العلوي', 'نمو فطري بني-زيتوني في الجانب السفلي'], treatments: ['تحسين التهوية', 'تقليل الرطوبة', 'رش مبيدات فطرية']},
-      'Tomato___Septoria_leaf_spot': {name: 'تبقع سبتوريا في الطماطم', emoji: '🍅', desc: 'مرض فطري يسببه Septoria lycopersici.', symptoms: ['بقع صغيرة بمركز أبيض وحافة بنية', 'نقاط سوداء داخل البقع', 'تساقط سريع للأوراق'], treatments: ['رش مبيدات فطرية', 'إزالة الأوراق المصابة', 'التناوب الزراعي']},
-      'Tomato___Spider_mites Two-spotted_spider_mite': {name: 'حلم العنكبوت في الطماطم', emoji: '🍅', desc: 'آفة حشرية دقيقة تمتص عصارة الأوراق.', symptoms: ['نقاط صفراء على الأوراق', 'خيوط عنكبوتية دقيقة', 'اصفرار وجفاف الأوراق'], treatments: ['رش مبيدات الأكاروسات', 'رش الماء بقوة على الأوراق', 'استخدام مفترسات طبيعية']},
-      'Tomato___Target_Spot': {name: 'التبقع الهدفي في الطماطم', emoji: '🍅', desc: 'مرض فطري يصيب الأوراق والثمار.', symptoms: ['بقع بنية كبيرة بحلقات كالهدف', 'اصفرار الأوراق المحيطة'], treatments: ['رش مبيدات فطرية', 'إزالة الأوراق المصابة', 'تجنب الري المفرط']},
-      'Tomato___Tomato_Yellow_Leaf_Curl_Virus': {name: 'فيروس تجعد وإصفرار أوراق الطماطم', emoji: '🍅', desc: 'فيروس ينتقل عن طريق الذبابة البيضاء.', symptoms: ['تجعد الأوراق الحديثة', 'اصفرار حواف الأوراق', 'تقزم النبات'], treatments: ['مكافحة الذبابة البيضاء', 'استخدام شبك الحماية', 'اقتلاع النباتات المصابة']},
-      'Tomato___Tomato_mosaic_virus': {name: 'فيروس موزاييك الطماطم', emoji: '🍅', desc: 'فيروس ينتقل بالتلامس والأدوات الملوثة.', symptoms: ['تلون الأوراق بالتبادل بين الأخضر الفاتح والداكن', 'تشوه الأوراق', 'تقزم النبات'], treatments: ['اقتلاع النباتات المصابة فوراً', 'تعقيم الأدوات بالكلور', 'استخدام بذور معتمدة']},
-      'Tomato___healthy': {name: 'طماطم صحية', emoji: '✅', desc: 'النبتة في حالة صحية ممتازة.', symptoms: ['أوراق خضراء داكنة لامعة', 'نمو طبيعي وقوي'], treatments: ['الري المنتظم', 'تسميد متوازن', 'مراقبة دورية']},
-    };
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="label">نسبة الثقة (Ensemble)</div>
+        <div class="value" id="result-confidence"></div>
+      </div>
+      <div class="info-box">
+        <div class="label">وقت التحليل</div>
+        <div class="value" id="result-time"></div>
+      </div>
+    </div>
 
-    function normalizeClassName(s) {
-      return (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    <div class="confidence-bar-wrap">
+      <div class="label">
+        <span>مستوى الثقة</span>
+        <span id="bar-label"></span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" id="conf-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- ── Ensemble Comparison ── -->
+    <div id="ensemble-box" class="section-card" style="display:none;">
+      <div class="ensemble-title-row">
+        <span class="ensemble-title">مقارنة الموديلات الأربعة</span>
+        <span class="ensemble-badge" id="ensemble-count"></span>
+      </div>
+      <div class="ensemble-sub">النتيجة النهائية محسوبة بـ Soft Voting بين كل الموديلات</div>
+      <div id="ensemble-list"></div>
+    </div>
+
+    <!-- ── GradCAM Heatmap ── -->
+    <div id="heatmap-section" class="section-card heatmap-section">
+      <div class="heatmap-header">
+        <span>🔥 خريطة الحرارة</span>
+        <span class="heatmap-badge">GradCAM</span>
+      </div>
+      <div class="heatmap-sub">المناطق الحمراء هي الأجزاء اللي الموديل ركّز عليها في التشخيص</div>
+      <div class="heatmap-imgs">
+        <div>
+          <img id="original-img-result" src="" alt="الصورة الأصلية" />
+          <div class="heatmap-label">الصورة الأصلية</div>
+        </div>
+        <div>
+          <img id="heatmap-img" src="" alt="خريطة الحرارة" />
+          <div class="heatmap-label">GradCAM Overlay</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Top 5 ── -->
+    <div class="section-card">
+      <div class="top5-title">أعلى 5 احتمالات</div>
+      <div id="top5-list"></div>
+    </div>
+
+    <!-- ── Disease Info ── -->
+    <div id="disease-info-box" style="display:none;" class="section-card">
+      <div onclick="toggleDiseaseInfo()" style="cursor:pointer; display:flex; align-items:center; gap:12px;">
+        <span id="disease-emoji" style="font-size:24px;"></span>
+        <div style="flex:1;">
+          <div style="font-size:12px; color:#6B7F6E;">معلومات عن المرض</div>
+          <div id="disease-name" style="font-size:15px; font-weight:700; color:#1C2B1E;"></div>
+        </div>
+        <span id="toggle-icon" style="color:#6B7F6E; font-size:20px;">▼</span>
+      </div>
+      <div id="disease-content" style="display:none; margin-top:14px;">
+        <hr style="border:none; border-top:1px solid #E8F5EE; margin-bottom:14px;"/>
+        <p id="disease-desc" style="font-size:13px; color:#1C2B1E; line-height:1.7; margin-bottom:16px;"></p>
+        <div style="background:#FFF3E0; border-radius:14px; padding:14px; margin-bottom:12px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:10px;">🔍 الأعراض</div>
+          <ul id="symptoms-list" style="list-style:none; padding:0; margin:0;"></ul>
+        </div>
+        <div style="background:#E8F5EE; border-radius:14px; padding:14px; margin-bottom:12px;">
+          <div style="font-weight:700; font-size:14px; margin-bottom:10px;">🧪 طرق العلاج</div>
+          <ul id="treatments-list" style="list-style:none; padding:0; margin:0;"></ul>
+        </div>
+        <div style="background:#FFF8E1; border-radius:12px; padding:12px; display:flex; gap:8px; align-items:flex-start;">
+          <span>⚠️</span>
+          <p style="font-size:11px; color:#6B7F6E; line-height:1.5; margin:0;">هذا التشخيص ناتج عن نموذج ذكاء اصطناعي، يُنصح باستشارة مختص زراعي للتأكد.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-row">
+      <span>⚡ <span id="result-device"></span></span>
+      <span>🤖 <span id="result-ensemble-size"></span> موديلات</span>
+    </div>
+
+    <button class="scan-again" onclick="resetAll()">🔄 فحص صورة أخرى</button>
+  </div>
+
+</div>
+
+<div class="how-section">
+  <h2>كيف يعمل التطبيق؟</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🧠</div>
+      <h3>تحليل بـ 4 موديلات AI</h3>
+      <p>كل موديل يحلل الصورة في ثوانٍ</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📊</div>
+      <h3>اعرف التشخيص</h3>
+      <p>نوع المرض ونسبة الثقة والبدائل</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🧪</div>
+      <h3>طريقة العلاج</h3>
+      <p>خطوات عملية لعلاج المرض وحماية النبتة</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Plant Health Checker — مشروع تخرج | مدعوم بـ 4 موديلات AI + FastAPI
+</footer>
+
+<script>
+  const API = 'https://mohamed-eslam-awaad-plant-health-checker.hf.space';
+  let selectedFile = null;
+  let originalImageUrl = null;
+
+  const DISEASES = {
+    'Pepper__bell___Bacterial_spot': { name:'التبقع البكتيري في الفلفل', emoji:'🫑', desc:'مرض بكتيري يصيب أوراق وثمار الفلفل، يسببه بكتيريا Xanthomonas.', symptoms:['بقع مائية صغيرة على الأوراق تتحول للبني الداكن','حواف البقع صفراء اللون','تساقط الأوراق المصابة','بقع بارزة على الثمار'], treatments:['إزالة الأوراق والثمار المصابة فوراً','تجنب الري بالرش على الأوراق','رش مبيدات نحاسية (كبريتات النحاس)','تحسين التهوية بين النباتات'] },
+    'Pepper__bell___healthy': { name:'فلفل صحي', emoji:'✅', desc:'النبتة في حالة صحية ممتازة.', symptoms:['أوراق خضراء لامعة','نمو طبيعي وصحي'], treatments:['استمر في الري المنتظم','تسميد متوازن كل أسبوعين'] },
+    'Potato___Early_blight': { name:'اللفحة المبكرة في البطاطس', emoji:'🥔', desc:'مرض فطري يسببه Alternaria solani.', symptoms:['بقع بنية دائرية بحلقات متحدة المركز','اصفرار الأوراق حول البقع','تساقط الأوراق القديمة أولاً'], treatments:['رش مبيدات فطرية (مانكوزيب)','إزالة الأوراق المصابة','تجنب الري المفرط','التناوب الزراعي'] },
+    'Potato___Late_blight': { name:'اللفحة المتأخرة في البطاطس', emoji:'🥔', desc:'من أخطر أمراض البطاطس، يسببه Phytophthora infestans.', symptoms:['بقع مائية كبيرة تتحول للبني','نمو أبيض فطري في الجانب السفلي','رائحة كريهة مميزة'], treatments:['رش مبيدات فطرية وقائية','استخدام أصناف مقاومة','حرق النباتات المصابة'] },
+    'Potato___healthy': { name:'بطاطس صحية', emoji:'✅', desc:'النبتة في حالة صحية ممتازة.', symptoms:['أوراق خضراء داكنة','نمو طبيعي'], treatments:['الري المنتظم','تسميد بالبوتاسيوم'] },
+    'Tomato___Bacterial_spot': { name:'التبقع البكتيري في الطماطم', emoji:'🍅', desc:'مرض بكتيري يصيب الأوراق والثمار.', symptoms:['بقع صغيرة مائية تتحول للبني','هالة صفراء حول البقع','تشقق الثمار'], treatments:['رش مركبات النحاس مبكراً','إزالة النباتات الشديدة الإصابة','تحسين التهوية'] },
+    'Tomato___Early_blight': { name:'اللفحة المبكرة في الطماطم', emoji:'🍅', desc:'مرض فطري يسببه Alternaria solani.', symptoms:['بقع بنية بحلقات متحدة المركز','اصفرار الأوراق','يبدأ من الأوراق القديمة'], treatments:['رش مبيدات فطرية','إزالة الأوراق السفلية المصابة','ري من الجذور'] },
+    'Tomato___Late_blight': { name:'اللفحة المتأخرة في الطماطم', emoji:'🍅', desc:'مرض فطري خطير يسببه Phytophthora infestans.', symptoms:['بقع مائية كبيرة تتحول للبني','نمو أبيض فطري','تعفن الثمار بسرعة'], treatments:['رش مبيدات فطرية وقائية','إتلاف النباتات المصابة بالحرق','استخدام أصناف مقاومة'] },
+    'Tomato___Leaf_Mold': { name:'عفن أوراق الطماطم', emoji:'🍅', desc:'مرض فطري يزدهر في الرطوبة العالية.', symptoms:['بقع صفراء على الجانب العلوي','نمو فطري بني-زيتوني في الجانب السفلي'], treatments:['تحسين التهوية','تقليل الرطوبة','رش مبيدات فطرية'] },
+    'Tomato___Septoria_leaf_spot': { name:'تبقع سبتوريا في الطماطم', emoji:'🍅', desc:'مرض فطري يسببه Septoria lycopersici.', symptoms:['بقع صغيرة بمركز أبيض وحافة بنية','نقاط سوداء داخل البقع','تساقط سريع للأوراق'], treatments:['رش مبيدات فطرية','إزالة الأوراق المصابة','التناوب الزراعي'] },
+    'Tomato___Spider_mites Two-spotted_spider_mite': { name:'حلم العنكبوت في الطماطم', emoji:'🍅', desc:'آفة حشرية دقيقة تمتص عصارة الأوراق.', symptoms:['نقاط صفراء على الأوراق','خيوط عنكبوتية دقيقة','اصفرار وجفاف الأوراق'], treatments:['رش مبيدات الأكاروسات','رش الماء بقوة على الأوراق','استخدام مفترسات طبيعية'] },
+    'Tomato___Target_Spot': { name:'التبقع الهدفي في الطماطم', emoji:'🍅', desc:'مرض فطري يصيب الأوراق والثمار.', symptoms:['بقع بنية كبيرة بحلقات كالهدف','اصفرار الأوراق المحيطة'], treatments:['رش مبيدات فطرية','إزالة الأوراق المصابة','تجنب الري المفرط'] },
+    'Tomato___Tomato_Yellow_Leaf_Curl_Virus': { name:'فيروس تجعد وإصفرار أوراق الطماطم', emoji:'🍅', desc:'فيروس ينتقل عن طريق الذبابة البيضاء.', symptoms:['تجعد الأوراق الحديثة','اصفرار حواف الأوراق','تقزم النبات'], treatments:['مكافحة الذبابة البيضاء','استخدام شبك الحماية','اقتلاع النباتات المصابة'] },
+    'Tomato___Tomato_mosaic_virus': { name:'فيروس موزاييك الطماطم', emoji:'🍅', desc:'فيروس ينتقل بالتلامس والأدوات الملوثة.', symptoms:['تلون الأوراق بالتبادل بين الأخضر الفاتح والداكن','تشوه الأوراق','تقزم النبات'], treatments:['اقتلاع النباتات المصابة فوراً','تعقيم الأدوات بالكلور','استخدام بذور معتمدة'] },
+    'Tomato___healthy': { name:'طماطم صحية', emoji:'✅', desc:'النبتة في حالة صحية ممتازة.', symptoms:['أوراق خضراء داكنة لامعة','نمو طبيعي وقوي'], treatments:['الري المنتظم','تسميد متوازن','مراقبة دورية'] },
+  };
+
+  function normalizeClassName(s) {
+    return (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  function getDiseaseInfo(className) {
+    if (!className) return null;
+    if (DISEASES[className]) return DISEASES[className];
+    const norm = normalizeClassName(className);
+    for (const key of Object.keys(DISEASES)) {
+      if (normalizeClassName(key) === norm) return DISEASES[key];
     }
+    return null;
+  }
 
-    function getDiseaseInfo(className) {
-      if (!className) return null;
-      if (DISEASES[className]) return DISEASES[className];
-      const norm = normalizeClassName(className);
-      for (const key of Object.keys(DISEASES)) {
-        if (normalizeClassName(key) === norm) return DISEASES[key];
-      }
-      return null;
-    }
+  function toggleDiseaseInfo() {
+    const content = document.getElementById('disease-content');
+    const icon = document.getElementById('toggle-icon');
+    const shown = content.style.display !== 'none';
+    content.style.display = shown ? 'none' : 'block';
+    icon.textContent = shown ? '▼' : '▲';
+  }
 
-    function toggleDiseaseInfo() {
-      const content = document.getElementById('disease-content');
-      const icon = document.getElementById('toggle-icon');
-      const shown = content.style.display !== 'none';
-      content.style.display = shown ? 'none' : 'block';
-      icon.textContent = shown ? '▼' : '▲';
-    }
+  const dropZone    = document.getElementById('drop-zone');
+  const fileInput   = document.getElementById('file-input');
+  const previewWrap = document.getElementById('preview-wrap');
+  const previewImg  = document.getElementById('preview-img');
+  const analyzeBtn  = document.getElementById('analyze-btn');
+  const loading     = document.getElementById('loading');
+  const loadingMsg  = document.getElementById('loading-msg');
+  const result      = document.getElementById('result');
+  const errorBox    = document.getElementById('error-box');
+  const errorMsg    = document.getElementById('error-msg');
 
-    const dropZone = document.getElementById('drop-zone');
-    const fileInput = document.getElementById('file-input');
-    const previewWrap = document.getElementById('preview-wrap');
-    const previewImg = document.getElementById('preview-img');
-    const analyzeBtn = document.getElementById('analyze-btn');
-    const loading = document.getElementById('loading');
-    const loadingMsg = document.getElementById('loading-msg');
-    const result = document.getElementById('result');
-    const errorBox = document.getElementById('error-box');
-    const errorMsg = document.getElementById('error-msg');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const f = e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files[0]) handleFile(fileInput.files[0]);
+  });
 
-    dropZone.addEventListener('dragover', e => {e.preventDefault(); dropZone.classList.add('drag-over');});
-    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
-    dropZone.addEventListener('drop', e => {
-      e.preventDefault();
-      dropZone.classList.remove('drag-over');
-      const f = e.dataTransfer.files[0];
-      if (f) handleFile(f);
-    });
-    fileInput.addEventListener('change', () => {
-      if (fileInput.files[0]) handleFile(fileInput.files[0]);
-    });
+  function handleFile(f) {
+    selectedFile = f;
+    originalImageUrl = URL.createObjectURL(f);
+    previewImg.src = originalImageUrl;
+    dropZone.style.display = 'none';
+    previewWrap.style.display = 'block';
+    analyzeBtn.disabled = false;
+    result.style.display = 'none';
+    errorBox.style.display = 'none';
+  }
 
-    function handleFile(f) {
-      selectedFile = f;
-      originalImageUrl = URL.createObjectURL(f);
-      previewImg.src = originalImageUrl;
-      dropZone.style.display = 'none';
-      previewWrap.style.display = 'block';
-      analyzeBtn.disabled = false;
-      result.style.display = 'none';
-      errorBox.style.display = 'none';
-    }
+  function resetAll() {
+    selectedFile = null;
+    originalImageUrl = null;
+    fileInput.value = '';
+    previewImg.src = '';
+    dropZone.style.display = 'block';
+    previewWrap.style.display = 'none';
+    analyzeBtn.disabled = true;
+    result.style.display = 'none';
+    errorBox.style.display = 'none';
+    loading.style.display = 'none';
+    analyzeBtn.style.display = 'flex';
+    document.getElementById('heatmap-section').style.display = 'none';
+  }
 
-    function resetAll() {
-      selectedFile = null;
-      originalImageUrl = null;
-      fileInput.value = '';
-      previewImg.src = '';
-      dropZone.style.display = 'block';
-      previewWrap.style.display = 'none';
-      analyzeBtn.disabled = true;
-      result.style.display = 'none';
-      errorBox.style.display = 'none';
+  async function analyze() {
+    if (!selectedFile) return;
+
+    analyzeBtn.style.display = 'none';
+    loading.style.display = 'block';
+    result.style.display = 'none';
+    errorBox.style.display = 'none';
+
+    loadingMsg.textContent = 'جاري رفع الصورة...';
+    setTimeout(() => { loadingMsg.textContent = '4 موديلات بتحلل الصورة...'; }, 800);
+    setTimeout(() => { loadingMsg.textContent = 'جاري توليد خريطة الحرارة...'; }, 4000);
+
+    try {
+      const fd = new FormData();
+      fd.append('file', selectedFile);
+
+      const res = await fetch(`${API}/predict`, { method: 'POST', body: fd });
+      if (!res.ok) throw new Error(`Server error ${res.status}`);
+      const data = await res.json();
+
+      showResult(data);
+    } catch (e) {
       loading.style.display = 'none';
       analyzeBtn.style.display = 'flex';
-      document.getElementById('heatmap-section').style.display = 'none';
+      errorBox.style.display = 'block';
+      errorMsg.textContent = 'حدث خطأ: ' + e.message;
     }
+  }
 
-    async function analyze() {
-      if (!selectedFile) return;
+  function showResult(d) {
+    loading.style.display = 'none';
 
-      analyzeBtn.style.display = 'none';
-      loading.style.display = 'block';
-      result.style.display = 'none';
-      errorBox.style.display = 'none';
+    // Status
+    const badge = document.getElementById('status-badge');
+    badge.className = 'status-badge ' + (d.is_healthy ? 'status-healthy' : 'status-diseased');
+    badge.textContent = d.is_healthy ? '✅ النبتة بصحة جيدة' : '⚠️ تم اكتشاف مرض';
 
-      loadingMsg.textContent = 'جاري رفع الصورة...';
-      setTimeout(() => {loadingMsg.textContent = '4 موديلات بتحلل الصورة...';}, 800);
-      setTimeout(() => {loadingMsg.textContent = 'جاري توليد خريطة الحرارة...';}, 4000);
+    document.getElementById('result-species').textContent = d.plant_species;
+    document.getElementById('result-disease').textContent = d.disease;
+    document.getElementById('result-confidence').textContent = d.confidence_pct;
+    document.getElementById('result-time').textContent = d.inference_time_ms.toFixed(0) + ' ms';
+    document.getElementById('result-device').textContent = d.device_used.toUpperCase();
+    document.getElementById('bar-label').textContent = d.confidence_pct;
+    document.getElementById('result-ensemble-size').textContent = d.ensemble_size || (d.individual_predictions ? d.individual_predictions.length : '');
 
-      try {
-        const fd = new FormData();
-        fd.append('file', selectedFile);
+    // Confidence bar
+    const pct = (d.confidence * 100).toFixed(1);
+    const bar = document.getElementById('conf-bar');
+    bar.style.background = d.confidence > 0.85 ? 'var(--green-dark)' : d.confidence > 0.6 ? 'var(--yellow)' : 'var(--red)';
+    setTimeout(() => { bar.style.width = pct + '%'; }, 50);
 
-        const res = await fetch(${API} / predict, {method: 'POST', body: fd});
-        if (!res.ok) throw new Error(Server error ${res.status});
-        const data = await res.json();
-
-        showResult(data);
-      } catch (e) {
-        loading.style.display = 'none';
-        analyzeBtn.style.display = 'flex';
-        errorBox.style.display = 'block';
-        errorMsg.textContent = 'حدث خطأ: ' + e.message;
-      }
-    }
-
-    function showResult(d) {
-      loading.style.display = 'none';
-
-      // Status
-      const badge = document.getElementById('status-badge');
-      badge.className = 'status-badge ' + (d.is_healthy ? 'status-healthy' : 'status-diseased');
-      badge.textContent = d.is_healthy ? '✅ النبتة بصحة جيدة' : '⚠️ تم اكتشاف مرض';
-
-      document.getElementById('result-species').textContent = d.plant_species;
-      document.getElementById('result-disease').textContent = d.disease;
-      document.getElementById('result-confidence').textContent = d.confidence_pct;
-      document.getElementById('result-time').textContent = d.inference_time_ms.toFixed(0) + ' ms';
-      document.getElementById('result-device').textContent = d.device_used.toUpperCase();
-      document.getElementById('bar-label').textContent = d.confidence_pct;
-      document.getElementById('result-ensemble-size').textContent = d.ensemble_size || (d.individual_predictions ? d.individual_predictions.length : '');
-
-      // Confidence bar
-      const pct = (d.confidence * 100).toFixed(1);
-      const bar = document.getElementById('conf-bar');
-      bar.style.background = d.confidence > 0.85 ? 'var(--green-dark)' : d.confidence > 0.6 ? 'var(--yellow)' : 'var(--red)';
-      setTimeout(() => {bar.style.width = pct + '%';}, 50);
-
-      // Ensemble comparison
-      const ensembleBox = document.getElementById('ensemble-box');
-      const ensembleList = document.getElementById('ensemble-list');
-      if (d.individual_predictions && d.individual_predictions.length > 0) {
-        document.getElementById('ensemble-count').textContent = ${d.individual_predictions.length} موديلات;
-        ensembleList.innerHTML = '';
-        d.individual_predictions.forEach(p => {
-          const agree = p.predicted_class === d.predicted_class;
-          ensembleList.innerHTML += `
+    // Ensemble comparison
+    const ensembleBox  = document.getElementById('ensemble-box');
+    const ensembleList = document.getElementById('ensemble-list');
+    if (d.individual_predictions && d.individual_predictions.length > 0) {
+      document.getElementById('ensemble-count').textContent = `${d.individual_predictions.length} موديلات`;
+      ensembleList.innerHTML = '';
+      d.individual_predictions.forEach(p => {
+        const agree = p.predicted_class === d.predicted_class;
+        ensembleList.innerHTML += `
           <div class="model-row ${agree ? 'agree' : ''}">
             <span class="model-icon">${agree ? '✅' : '⭕'}</span>
             <div class="model-info">
@@ -1019,61 +751,60 @@
             </div>
             <div class="model-pct">${p.confidence_pct}</div>
           </div>`;
-        });
-        ensembleBox.style.display = 'block';
-      } else {
-        ensembleBox.style.display = 'none';
-      }
+      });
+      ensembleBox.style.display = 'block';
+    } else {
+      ensembleBox.style.display = 'none';
+    }
 
-      // ── GradCAM Heatmap ──
-      const heatmapSection = document.getElementById('heatmap-section');
-      if (d.heatmap_image && d.heatmap_image.length > 0) {
-        // شيل الـ prefix لو موجود وحوّله لـ data URL صح
-        let raw = d.heatmap_image;
-        if (!raw.startsWith('data:')) {
-          raw = 'data:image/jpeg;base64,' + (raw.includes(',') ? raw.split(',').pop() : raw);
-        }
-        document.getElementById('original-img-result').src = originalImageUrl;
-        document.getElementById('heatmap-img').src = raw;
-        heatmapSection.style.display = 'block';
-      } else {
-        heatmapSection.style.display = 'none';
+    // ── GradCAM Heatmap ──
+    const heatmapSection = document.getElementById('heatmap-section');
+    if (d.heatmap_image && d.heatmap_image.length > 0) {
+      // شيل الـ prefix لو موجود وحوّله لـ data URL صح
+      let raw = d.heatmap_image;
+      if (!raw.startsWith('data:')) {
+        raw = 'data:image/jpeg;base64,' + (raw.includes(',') ? raw.split(',').pop() : raw);
       }
+      document.getElementById('original-img-result').src = originalImageUrl;
+      document.getElementById('heatmap-img').src = raw;
+      heatmapSection.style.display = 'block';
+    } else {
+      heatmapSection.style.display = 'none';
+    }
 
-      // Top 5
-      const top5List = document.getElementById('top5-list');
-      top5List.innerHTML = '';
-      d.top5.forEach((item, i) => {
-        const p = parseFloat(item.confidence_pct);
-        top5List.innerHTML += `
+    // Top 5
+    const top5List = document.getElementById('top5-list');
+    top5List.innerHTML = '';
+    d.top5.forEach((item, i) => {
+      const p = parseFloat(item.confidence_pct);
+      top5List.innerHTML += `
         <div class="top5-item">
           <div class="rank ${i === 0 ? 'rank-1' : 'rank-n'}">${i + 1}</div>
           <div class="top5-info">
-            <div class="top5-name">${item.class.replace(/_/g, ' — ').replace(/_/g, ' ')}</div>
+            <div class="top5-name">${item.class.replace(/___/g,' — ').replace(/_/g,' ')}</div>
             <div class="top5-bar-bg"><div class="top5-bar-fill" style="width:${p}%"></div></div>
           </div>
           <div class="top5-pct">${item.confidence_pct}</div>
         </div>`;
-      });
+    });
 
-      // Disease info
-      const info = getDiseaseInfo(d.predicted_class);
-      if (info) {
-        document.getElementById('disease-emoji').textContent = info.emoji;
-        document.getElementById('disease-name').textContent = info.name;
-        document.getElementById('disease-desc').textContent = info.desc;
-        document.getElementById('symptoms-list').innerHTML = info.symptoms.map(s => <li style="padding:3px 0;font-size:13px;line-height:1.6;">• ${s}</li>).join('');
-        document.getElementById('treatments-list').innerHTML = info.treatments.map(t => <li style="padding:3px 0;font-size:13px;line-height:1.6;">• ${t}</li>).join('');
-        document.getElementById('disease-info-box').style.display = 'block';
-        document.getElementById('disease-content').style.display = 'none';
-        document.getElementById('toggle-icon').textContent = '▼';
-      } else {
-        document.getElementById('disease-info-box').style.display = 'none';
-      }
-
-      result.style.display = 'block';
+    // Disease info
+    const info = getDiseaseInfo(d.predicted_class);
+    if (info) {
+      document.getElementById('disease-emoji').textContent = info.emoji;
+      document.getElementById('disease-name').textContent = info.name;
+      document.getElementById('disease-desc').textContent = info.desc;
+      document.getElementById('symptoms-list').innerHTML = info.symptoms.map(s => `<li style="padding:3px 0;font-size:13px;line-height:1.6;">• ${s}</li>`).join('');
+      document.getElementById('treatments-list').innerHTML = info.treatments.map(t => `<li style="padding:3px 0;font-size:13px;line-height:1.6;">• ${t}</li>`).join('');
+      document.getElementById('disease-info-box').style.display = 'block';
+      document.getElementById('disease-content').style.display = 'none';
+      document.getElementById('toggle-icon').textContent = '▼';
+    } else {
+      document.getElementById('disease-info-box').style.display = 'none';
     }
-  </script>
-</body>
 
+    result.style.display = 'block';
+  }
+</script>
+</body>
 </html>
